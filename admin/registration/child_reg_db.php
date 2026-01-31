@@ -136,6 +136,14 @@
       if($reg_fee > 0){
         $next = insert('child_payment',["child_id"=>$child_id,"amount"=>$reg_fee,"purpose"=>$purpose,"date"=>date('Y-m-d')]);
       }
+      if(isset($_SESSION['authAdmin']) && isset($_SESSION['allow'])){
+        $temp_code = $_SESSION['code'];
+        unset($_SESSION['allow']);
+        unset($_SESSION['authAdmin']);
+        unset($_SESSION['code']);
+
+        $code = $conq->query("DELETE FROM codes WHERE temp_code = '$temp_code'");
+      }
 
       echo json_encode($result);
     } 

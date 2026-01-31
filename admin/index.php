@@ -18,7 +18,9 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <title>Dashboard - <?=$_SESSION['surnameAdm']?> </title>
+    <?php if(!isset($_SESSION['allow'])){?>
+      <title>Dashboard - <?=$_SESSION['surnameAdm']?> </title>
+    <?php }?>
     <meta content="" name="description">
     <meta content="" name="keywords">
 
@@ -60,14 +62,18 @@
             <li class="nav-item dropdown pe-3">
 
               <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-                <img src="../assets/staffImg/<?= $_SESSION['imgAdm']?>" class="rounded-circle">
-                <span class="d-none d-md-block dropdown-toggle ps-2"><?= strtoupper(getRoleName($_SESSION['roleAdm']))?></span>
+                <?php if(!isset($_SESSION['allow'])){?>
+                  <img src="../assets/staffImg/<?= $_SESSION['imgAdm']?>" class="rounded-circle">
+                  <span class="d-none d-md-block dropdown-toggle ps-2"><?= strtoupper(getRoleName($_SESSION['roleAdm']))?></span>
+                <?php }?>
               </a>
 
               <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
                 <li class="dropdown-header">
-                  <h6><?=$_SESSION['surnameAdm']?></h6>
-                  <span><?= strtoupper(getRoleName($_SESSION['roleAdm']))?></span>
+                  <?php if(!isset($_SESSION['allow'])){?>
+                    <h6><?=$_SESSION['surnameAdm']?></h6>
+                    <span><?= strtoupper(getRoleName($_SESSION['roleAdm']))?></span>
+                  <?php }?>
                 </li>
                 <li>
                   <hr class="dropdown-divider">
@@ -95,6 +101,7 @@
       </header>
     <!-- End Header -->
     <!-- ======= Sidebar ======= -->
+    <?php if(!isset($_SESSION['allow'])){?>
       <aside id="sidebar" class="sidebar">
         <ul class="sidebar-nav" id="sidebar-nav">
           <li class="nav-item">
@@ -157,6 +164,7 @@
         </ul>
 
       </aside>
+    <?php }?>
     <!-- ======= Sidebar ======= -->
     <main id="main" class="main">
     <?php 

@@ -78,6 +78,7 @@
                     <input type="text" class="form-control" placeholder="comment" id="comment" data-bs-toggle="tooltip" data-bs-placement="top" title="Comment" required>
                   </div>
 
+                <?php if(!isset($_SESSION['allow'])){?>
                   <div class="col-lg-4 col-6">
                     <input type="text" inputmode="numeric" class="form-control text-center" placeholder="Payment" id="reg_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
                   </div>
@@ -90,6 +91,7 @@
                   <div class="col-lg-4 col-6">
                     <input type="text"  readonly style="background-color: #f1ddddff;" class="form-control text-center" placeholder="Total Fees" id="total_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
                   </div>
+                <?php }?>
 
                   <div class="col-lg-4 col-6 pt-1">
                     <button class="btn btn-success rounded-pill w-100" type="submit" id="createBtn" name="create_staff">Register Child</button>
@@ -100,7 +102,8 @@
           </div>
         </div>
 
-        <div class="card">
+        <?php if(!isset($_SESSION['allow'])){?>
+          <div class="card">
           <div class="card-body">
             <div class="table-responsive pt-0">
               <div class="row py-2">
@@ -142,7 +145,9 @@
               </nav>
             </div>
           </div>
-        </div>
+          </div>
+        <?php }?>
+        
       </div>
     </div>
   </section>
@@ -193,6 +198,9 @@
             success: function(result){
               toastr.success(result.msg);
               $('#staffRegForm')[0].reset();
+               setTimeout(() => {
+                location.reload(true)
+              }, 3000);
             },
             error: function(result){
               console.log(result);

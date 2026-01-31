@@ -74,18 +74,20 @@
                     <input type="text" class="form-control" placeholder="comment" id="comment" data-bs-toggle="tooltip" data-bs-placement="top" title="Comment" required>
                   </div>
 
-                  <div class="col-lg-4 col-6">
-                    <input type="text" inputmode="numeric" class="form-control text-center" placeholder="Payment" id="reg_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
-                  </div>
+                  <?php if(!isset($_SESSION['allow'])){?>
+                    <div class="col-lg-4 col-6">
+                      <input type="text" inputmode="numeric" class="form-control text-center" placeholder="Payment" id="reg_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
+                    </div>
 
-                  <div class="col-lg-4 col-6">
-                    <input type="text" class="form-control" placeholder="Purpose" id="purpose" data-bs-toggle="tooltip" data-bs-placement="top" title="Purpose">
-                  </div>
+                    <div class="col-lg-4 col-6">
+                      <input type="text" class="form-control" placeholder="Purpose" id="purpose" data-bs-toggle="tooltip" data-bs-placement="top" title="Purpose">
+                    </div>
 
-                 
-                  <div class="col-lg-4 col-6">
-                    <input type="text" readonly class="form-control text-center" placeholder="Total Fees" id="total_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
-                  </div>
+                  
+                    <div class="col-lg-4 col-6">
+                      <input type="text" readonly class="form-control text-center" placeholder="Total Fees" id="total_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
+                    </div>
+                  <?php }?>
 
                   <div class="col-lg-4 col-6 pt-1">
                     <button class="btn btn-success rounded-pill w-100" type="submit" id="createBtn" name="create_staff">Reg Marriage</button>
@@ -96,49 +98,51 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-body">
-            <div class="table-responsive pt-0">
-              <div class="row py-2">
-                <div class="col-lg-2 col-sm-12 pt-2">
-                    <select class="form-select" id="limit" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Entries Per Page">
-                        <option selected value="10">10</option>
-                        <option value="20">20</option>
-                        <option value="50">50</option>
-                        <option value="100">100</option>
-                    </select>
+        <?php if(!isset($_SESSION['allow'])){?>
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive pt-0">
+                <div class="row py-2">
+                  <div class="col-lg-2 col-sm-12 pt-2">
+                      <select class="form-select" id="limit" data-bs-toggle="tooltip" data-bs-placement="top"
+                          title="Entries Per Page">
+                          <option selected value="10">10</option>
+                          <option value="20">20</option>
+                          <option value="50">50</option>
+                          <option value="100">100</option>
+                      </select>
+                  </div>
+                  <div class="col-6"></div>
+                  <div class="col-lg-4 col-sm-12 pt-2">
+                      <div class="input-group">
+                          <input type="text" placeholder="search" class="form-control" id="search">
+                          <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      </div>
+                  </div>
                 </div>
-                <div class="col-6"></div>
-                <div class="col-lg-4 col-sm-12 pt-2">
-                    <div class="input-group">
-                        <input type="text" placeholder="search" class="form-control" id="search">
-                        <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    </div>
-                </div>
-              </div>
-              <table class="table table-bordered border-primary table-striped">
-                  <thead>
-                      <tr>
-                        <th scope="col" class="text-nowrap text-center">ID</th>
-                        <th scope="col" class="text-nowrap text-center">Husband</th>
-                        <th scope="col" class="text-nowrap text-center">Wife</th>
-                        <th scope="col" class="text-nowrap text-center">Certificate No</th>
-                        <th scope="col" class="text-nowrap text-center">Action</th>
-                      </tr>
-                  </thead>
-                  <tbody id="allMember">
+                <table class="table table-bordered border-primary table-striped">
+                    <thead>
+                        <tr>
+                          <th scope="col" class="text-nowrap text-center">ID</th>
+                          <th scope="col" class="text-nowrap text-center">Husband</th>
+                          <th scope="col" class="text-nowrap text-center">Wife</th>
+                          <th scope="col" class="text-nowrap text-center">Certificate No</th>
+                          <th scope="col" class="text-nowrap text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allMember">
 
-                  </tbody>
-              </table>
-              <nav>
-                  <ul class="pagination pagination-sm" id="pagination">
-                      <!-- Pagination buttons -->
-                  </ul>
-              </nav>
+                    </tbody>
+                </table>
+                <nav>
+                    <ul class="pagination pagination-sm" id="pagination">
+                        <!-- Pagination buttons -->
+                    </ul>
+                </nav>
+              </div>
             </div>
           </div>
-        </div>
+        <?php }?>
       </div>
     </div>
   </section>
@@ -218,6 +222,9 @@
             success: function(result){
               toastr.success(result.msg);
               $('#staffRegForm')[0].reset();
+              setTimeout(() => {
+                location.reload(true)
+              }, 3000);
             },
             error: function(result){
               console.log(result);
