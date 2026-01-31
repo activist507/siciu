@@ -170,7 +170,7 @@
       return $result ?? [];
     }
 
-    function select($table, $whereEquals = [], $whereLikes = [], $orderBy = '', $limit = '', $offset = 0) {
+  function select($table, $whereEquals = [], $whereLikes = [], $orderBy = '', $limit = '', $offset = 0) {
     global $conq;
 
     $sql = "SELECT * FROM $table";
@@ -251,27 +251,54 @@
 
     $results = [];
     while ($stmt->fetch()) {
-        $results[] = array_map(fn($v) => $v, $fields);
+        // $results[] = array_map(fn($v) => $v, $fields);
+        $results[] = array_map(function($v) {
+          return $v;
+        }, $fields);
     }
 
     return $results;
-}
+  }
 
-    function insert($table, $data) {
-      global $conq;
-      $fields = array_keys($data);
-      $placeholders = implode(',', array_fill(0, count($fields), '?'));
-      $sql = "INSERT INTO $table (" . implode(',', $fields) . ") VALUES ($placeholders)";
-      
-      $params = array_values($data);
-      $stmt = $conq->prepare($sql);
-      if($stmt->execute($params)){
-        return "Data's inserted into $table successfully";
-      } else {
-        return "Data insertion error";
-      }
+  function insert($table, $data) {
+    global $conq;
+
+    $fields = array_keys($data);
+    $placeholders = implode(',', array_fill(0, count($fields), '?'));
+    $sql = "INSERT INTO $table (" . implode(',', $fields) . ") VALUES ($placeholders)";
+
+    $stmt = $conq->prepare($sql);
+
+    if (!$stmt) {
+        return "Prepare failed: " . $conq->error;
     }
-    function update($table, $data, $conditions) {
+
+    // Build types string (s = string, i = int, d = double)
+    $types = '';
+    $values = [];
+
+    foreach ($data as $value) {
+        if (is_int($value)) {
+            $types .= 'i';
+        } elseif (is_double($value)) {
+            $types .= 'd';
+        } else {
+            $types .= 's';
+        }
+        $values[] = $value;
+    }
+
+    // Bind parameters dynamically
+    $stmt->bind_param($types, ...$values);
+
+    if (!$stmt->execute()) {
+        return "Execute failed: " . $stmt->error;
+    }
+
+    return "Data inserted successfully";
+  }
+
+  function update($table, $data, $conditions) {
       global $conq;
       $set = [];
       $params = [];
@@ -291,8 +318,8 @@
       } else {
         return "Data update error";
       }
-    }
-    function delete($table, $conditions) {
+  }
+  function delete($table, $conditions) {
       global $conq;
       $where = [];
       $params = [];
@@ -309,5 +336,5 @@
       } else {
         return "Data Could not be deleted";
       }
-    }
+  }
   //<!=================== CUSTOM FUNCTIONS ====================>
