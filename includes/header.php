@@ -42,7 +42,7 @@
                     <li><a href="imams.php">Imams</a></li>
                     <li><a href="children.php">Children</a></li>
                     <li><a href="marriages.php">Marriages</a></li>
-                    <li><a href="contact copy.php">Newsletter</a></li>
+                    <li><a href="#" class="sync">Use Code</a></li>
                     <!-- <li><a href="contact.php">Contact</a></li> -->
                     <li><a href="StaffLogin.php">Admin</a></li>
                 </ul>

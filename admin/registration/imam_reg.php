@@ -10,7 +10,8 @@
 
                 <div class="row pt-0">
                   <div class="col-6 col-lg-4 mt-3">
-                    <h5 class="card-title text-center fw-bold text-uppercase" style="font-size: medium; color:blue">Register Imam</h5>
+                    <h5 class="card-title text-center fw-bold text-uppercase" style="font-size: medium; color:blue">Register Imam
+                    </h5>
                   </div>
                   <div class="col-6 col-lg-4 text-center mb-2 mt-1">
                       <img src="../assets/staffImg/no_image.jpg" id="img_of_stud" class="rounded-circle mx-4" alt=""
@@ -66,14 +67,17 @@
                     <input type="text" class="form-control" placeholder="comment" id="comment" data-bs-toggle="tooltip" data-bs-placement="top" title="Comment" required>
                   </div>
 
-                  <div class="col-lg-4 col-6">
-                    <select class="form-select" id="position" data-bs-toggle="tooltip" data-bs-placement="top" title="Select Designation" required>
-                      <option selected value="0">Position</option>
-                        <?php foreach($positions as $position){?>
-                          <option value="<?= $position['position_name']?>"><?= $position['position_name']?></option>
-                        <?php }?>
-                    </select>
-                  </div>
+                  <?php if(!isset($_SESSION['allow'])){?>
+                    <div class="col-lg-4 col-6">
+                      <select class="form-select" id="position" data-bs-toggle="tooltip" data-bs-placement="top" title="Select Designation" required>
+                        <option selected value="Member">Position</option>
+                          <?php foreach($positions as $position){?>
+                            <option value="<?= $position['position_name']?>"><?= $position['position_name']?></option>
+                          <?php }?>
+                      </select>
+                    </div>
+                  <?php }?>
+
                   <div class="col-lg-4 col-6">
                     <select class="form-select" id="village_id" data-bs-toggle="tooltip" data-bs-placement="top" title="Select Village" required>
                       <option selected>Village</option>
@@ -83,14 +87,16 @@
                     </select>
                   </div>
 
-                  <div class="col-lg-4 col-6">
-                    <select class="form-select" id="role" data-bs-toggle="tooltip" data-bs-placement="top" title="Select Role" required>
-                      <option selected value="0">Role</option>
-                        <?php foreach($roles as $role){?>
-                          <option value="<?= $role['id']?>"><?= $role['roleName']?></option>
-                        <?php }?>
-                    </select>
-                  </div>
+                  <?php if(!isset($_SESSION['allow'])){?>
+                    <div class="col-lg-4 col-6">
+                      <select class="form-select" id="role" data-bs-toggle="tooltip" data-bs-placement="top" title="Select Role" required>
+                        <option selected value="Officials">Role</option>
+                          <?php foreach($roles as $role){?>
+                            <option value="<?= $role['id']?>"><?= $role['roleName']?></option>
+                          <?php }?>
+                      </select>
+                    </div>
+                  <?php }?>
                   <div class="col-lg-4 col-6">
                     <select class="form-select" id="current_status" data-bs-toggle="tooltip" data-bs-placement="top" title="Current Status" required>
                       <option selected value="0">Status</option>
@@ -99,18 +105,20 @@
                         <?php }?>
                     </select>
                   </div>
-                  <div class="col-lg-4 col-6">
-                    <input type="text" inputmode="numeric" class="form-control text-center" placeholder="Payment" id="reg_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
-                  </div>
+                  <?php if(!isset($_SESSION['allow'])){?>
+                    <div class="col-lg-4 col-6">
+                      <input type="text" inputmode="numeric" class="form-control text-center" placeholder="Payment" id="reg_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
+                    </div>
 
-                  <div class="col-lg-4 col-6">
-                    <input type="text" class="form-control" placeholder="Purpose" id="purpose" data-bs-toggle="tooltip" data-bs-placement="top" title="Purpose">
-                  </div>
+                    <div class="col-lg-4 col-6">
+                      <input type="text" class="form-control" placeholder="Purpose" id="purpose" data-bs-toggle="tooltip" data-bs-placement="top" title="Purpose">
+                    </div>
 
-                 
-                  <div class="col-lg-4 col-6">
-                    <input type="text" readonly style="background-color: #f1ddddff;" class="form-control text-center" placeholder="Total Fees" id="total_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
-                  </div>
+                  
+                    <div class="col-lg-4 col-6">
+                      <input type="text" readonly style="background-color: #f1ddddff;" class="form-control text-center" placeholder="Total Fees" id="total_fee" data-bs-toggle="tooltip" data-bs-placement="top" title="All Payment">
+                    </div>
+                  <?php }?>
 
                   <div class="col-lg-4 col-6 pt-1">
                     <button class="btn btn-success rounded-pill w-100" type="submit" id="createBtn" name="create_staff">Register Imam</button>
@@ -121,49 +129,51 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-body">
-            <div class="table-responsive pt-0">
-              <div class="row py-2">
-                <div class="col-lg-2 col-sm-12 pt-2">
-                    <select class="form-select" id="limit" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Entries Per Page">
-                        <option selected value="10">10</option>
-                        <option value="20">20</option>
-                        <option value="50">50</option>
-                        <option value="100">100</option>
-                    </select>
+        <?php if(!isset($_SESSION['allow'])){?>
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive pt-0">
+                <div class="row py-2">
+                  <div class="col-lg-2 col-sm-12 pt-2">
+                      <select class="form-select" id="limit" data-bs-toggle="tooltip" data-bs-placement="top"
+                          title="Entries Per Page">
+                          <option selected value="10">10</option>
+                          <option value="20">20</option>
+                          <option value="50">50</option>
+                          <option value="100">100</option>
+                      </select>
+                  </div>
+                  <div class="col-6"></div>
+                  <div class="col-lg-4 col-sm-12 pt-2">
+                      <div class="input-group">
+                          <input type="text" placeholder="search" class="form-control" id="search">
+                          <span class="input-group-text"><i class="bi bi-search"></i></span>
+                      </div>
+                  </div>
                 </div>
-                <div class="col-6"></div>
-                <div class="col-lg-4 col-sm-12 pt-2">
-                    <div class="input-group">
-                        <input type="text" placeholder="search" class="form-control" id="search">
-                        <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    </div>
-                </div>
-              </div>
-              <table class="table table-bordered border-primary table-striped">
-                  <thead>
-                      <tr>
-                        <th scope="col" class="text-nowrap text-center">ID</th>
-                        <th scope="col" class="text-nowrap text-center">Name</th>
-                        <th scope="col" class="text-nowrap text-center">Position</th>
-                        <th scope="col" class="text-nowrap text-center">Contact</th>
-                        <th scope="col" class="text-nowrap text-center">Action</th>
-                      </tr>
-                  </thead>
-                  <tbody id="allMember">
+                <table class="table table-bordered border-primary table-striped">
+                    <thead>
+                        <tr>
+                          <th scope="col" class="text-nowrap text-center">ID</th>
+                          <th scope="col" class="text-nowrap text-center">Name</th>
+                          <th scope="col" class="text-nowrap text-center">Position</th>
+                          <th scope="col" class="text-nowrap text-center">Contact</th>
+                          <th scope="col" class="text-nowrap text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allMember">
 
-                  </tbody>
-              </table>
-              <nav>
-                  <ul class="pagination pagination-sm" id="pagination">
-                      <!-- Pagination buttons -->
-                  </ul>
-              </nav>
+                    </tbody>
+                </table>
+                <nav>
+                    <ul class="pagination pagination-sm" id="pagination">
+                        <!-- Pagination buttons -->
+                    </ul>
+                </nav>
+              </div>
             </div>
           </div>
-        </div>
+        <?php }?>
       </div>
     </div>
   </section>
@@ -218,6 +228,9 @@
             success: function(result){
               toastr.success(result.msg);
               $('#staffRegForm')[0].reset();
+              setTimeout(() => {
+                location.reload(true)
+              }, 3000);
             },
             error: function(result){
               console.log(result);
@@ -286,6 +299,7 @@
         })
       //<!------------------------------------------------------->
 
+      <?php if(!isset($_SESSION['allow'])){?>
       //<!======================= Auto fetch member ================================>
         function loadData(page = 1, search = '') {
           const limit = $('#limit').val();
@@ -349,6 +363,7 @@
             loadData(activePge, serch);
         }, 3000);
       //<!========================================================>
+      <?php }?>
 
       //<!======================== Delete Member ===========================>
         $('#allMember').on('click', '.deleteQst', function() {

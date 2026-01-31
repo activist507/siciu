@@ -8,6 +8,69 @@
     <div class="card-body">
       <div class="row">
 
+        <form class="g-3" id="genCodeForm">
+					<div class="row gy-3">
+						<h5 class="card-title text-center">Generate Invitation Code</h5>
+						<div class="col-lg-2">
+							<input type="number" class="form-control text-center" id="numbGen" name="numbGen" min="1" />
+						</div>
+						<div class="col-lg-2 ">
+							<button type="submit" class="btn btn-primary w-100"
+								name="genInvCode">
+								Generate
+							</button>
+						</div>
+						<div class="col-lg-2 ">
+							<button type="button" class="btn btn-danger w-100"
+								id="deleteCode">
+								Delete Code
+							</button>
+						</div>
+
+					</div>
+				</form>
+
+        <div class="table-responsive pt-3">
+					<!-- <h5 class="card-title text-center">Gen Codes</h5> -->
+					<div class="row py-2">
+						<div class="col-lg-2 col-sm-12">
+							<select class="form-select" id="limit2" data-bs-toggle="tooltip" data-bs-placement="top"
+								title="Entries Per Page">
+								<option selected value="10">10</option>
+								<option value="20">20</option>
+								<option value="50">50</option>
+								<option value="100">100</option>
+							</select>
+						</div>
+            <input type="hidden" name="" id="search2" value="">
+						
+					</div>
+					<table class="table table-striped small">
+						<thead>
+							<tr>
+								<th scope="col" nowrap="nowrap">Code</th>
+								<th scope="col" class="text-center">Action</th>
+							</tr>
+						</thead>
+						<tbody id="ans_entry">
+
+						</tbody>
+					</table>
+					<nav>
+						<ul class="pagination pagination-sm" id="pagination2">
+							<!-- Pagination buttons -->
+						</ul>
+					</nav>
+				</div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+
         <div class="col-lg-7">
           <h5 class="card-title text-center fw-bold">Community List</h5>
           <table class="table table-striped table-bordered">
@@ -100,89 +163,196 @@
 <script type="text/javascript">
   $(document).ready(function(){
 
-
-
-    // <!-------------------- GRADING LIST ------------------>
-      $('.grades_list').click(function(e){
-        let grade_id = $(this).attr("data-id");
-        $.post("../admin/setup/setup_student_db.php",{"type":"getGrade","id":grade_id},null,"json")
-          .done(function(response){
-            if(response.grade_id != 0){
-              $('#grade_id').val(response.grade_id);
-              $('#min_grade').val(response.min_grade);
-              $('#max_grade').val(response.max_grade);
-              $('#grade_title').val(response.grade_title);
-              $('#grade_remark').val(response.grade_remark);
-              $('#submit_grade').html('Update Grade <i class="bi bi-pencil-square">')
-            }
-          })
-          .fail(function(err){
-            console.log(err)
-        })
-      })
-
-      $('#submit_grade').click(function(e){
+    //<!--------------------- Gen Code for ----------------------->
+      $('#genCodeForm').on('submit', function(e) {
         e.preventDefault();
-        var grade_id = $('#grade_id').val();
-        var min_grade = $('#min_grade').val().trim();
-        var max_grade = $('#max_grade').val().trim();
-        var grade_title = $('#grade_title').val();
-        var grade_remark = $('#grade_remark').val();
-        const regexNumbers = /^\d{1,3}\s*-\s*\d{2,3}$/;
-        // if(!regexNumbers.test(grade_range)){
-        //   $.alert("Please use the format 10 - 100","Message");
-        // } 
-        // else 
-        if(grade_title == '' || grade_remark == ''){
-          $.alert("Please the grade score should be given a title","Message");
-        }
-        else {
-          $('#submit_grade_spinner').removeClass('d-none');
-          $('#submit_grade').addClass('d-none');
-          $.post("../admin/setup/setup_student_db.php",{"type":"editGrade","id":grade_id,"max_grade":max_grade,"min_grade":min_grade,"grade_title":grade_title,"grade_remark":grade_remark},null,"json")
-            .done(function(response){
-              $.alert(response.msg,"Message");
-              setTimeout(function(){location.reload(true)},3000);
-            })
-            .fail(function(err){
-              console.log(err);
-            })
-            .always(function(){
-              $('#grade_id').val(0);
-              $('#min_grade').val('');
-              $('#max_grade').val('');
-              $('#grade_title').val('');
-              $('#grade_remark').val('');
-              $('#submit_grade').removeClass('d-none');
-              $('#submit_grade_spinner').addClass('d-none');
+        var numbGen = $('#numbGen').val();
+        if (numbGen < 1) {
+          $.confirm({
+            icon: 'bi bi-patch-question',
+            theme: 'bootstrap',
+            title: 'Message',
+            content: 'Please enter a number greater than 0',
+            animation: 'scale',
+            type: 'orange'
           })
-        }
-      })
-
-      $('.deleteGrade').click(function(e){
-        e.preventDefault();
-        let id = $(this).attr("data-id");
-        $.confirm({
-          title: 'Confirm!',
-          content: 'Are You Sure You want to delete this grade ?',
-          buttons: {
-            confirm: function () {
-              $.post("../admin/setup/setup_student_db.php",{"type":"deleteGrade","id":id},null,"json")
-              .done(function(response){
-                $.alert(response.msg,"Message");
-                setTimeout(function(){location.reload(true)},3000);
-              })
-              .fail(function(err){
-                console.log(err);
-              })
+        } else {
+          $.ajax({
+            url: '../admin/setup/setup_student_db.php',
+            type: "POST",
+            dataType: 'json',
+            data: {
+              "numbGen": numbGen,
+              "type": "generateInvCode"
             },
-            cancel: function () {
-              
+            success: function(response) {
+              $.alert({
+                title: 'Message',
+                content: response.msg,
+                buttons: {
+                  ok: function() {
+                    
+                  }
+                }
+              });
+
+            },
+            error: function(err) {
+              console.log(err);
             }
+          })
+        }
+      })
+
+      $('#ans_entry').on('click', '.deleteQst', function() {
+        var invID = $(this).attr('data-qid');
+        $.confirm({
+          title: 'CONFIRM',
+          content: 'Are you sure you want to delete this code?',
+          buttons: {
+            confirm: {
+              btnClass: 'btn-green',
+              text: 'Yes',
+              action: function() {
+                $.ajax({
+                  url: '../admin/setup/setup_student_db.php',
+                  type: "POST",
+                  dataType: 'json',
+                  data: {
+                    "invID": invID,
+                    "type": "deleteInvCode"
+                  },
+                  success: function(response) {
+                    $.alert({
+                      title: 'Message',
+                      content: response.msg,
+                      buttons: {
+                        ok: function() {
+                          location.reload(true);
+                        }
+                      }
+                    });
+                  },
+                  error: function(err) {
+                    console.log(err);
+                  }
+                })
+              }
+            },
+            cancelAction: {
+              btnClass: 'btn-red',
+              text: 'No',
+              close: function() {
+
+              }
+            },
           }
         });
       })
-    // <!-------------------- GRADING LIST ------------------>
+
+      $('#deleteCode').click(function() {
+        $.confirm({
+          title: 'CONFIRM',
+          content: 'Are you sure you want to delete all codes?',
+          buttons: {
+            confirm: {
+              btnClass: 'btn-green',
+              text: 'Yes',
+              action: function() {
+                $.ajax({
+                  url: '../admin/setup/setup_student_db.php',
+                  type: "POST",
+                  dataType: 'json',
+                  data: {
+                    "type": "deleteAllCode"
+                  },
+                  success: function(response) {
+                    $.alert({
+                      title: 'Message',
+                      content: response.msg,
+                      buttons: {
+                        ok: function() {
+                          location.reload(true);
+                        }
+                      }
+                    });
+                  },
+                  error: function(err) {
+                    console.log(err);
+                  }
+                })
+              }
+            },
+            cancelAction: {
+              btnClass: 'btn-red',
+              text: 'No',
+              close: function() {
+
+              }
+            },
+          }
+        });
+      })
+
+      function loadData2(page = 1, search = '') {
+        const limit = $('#limit2').val();
+        $.ajax({
+          url: '../admin/setup/setup_student_db.php',
+          type: 'POST',
+          data: {
+            "page": page,
+            "limit": limit,
+            "search": search,
+            "type": "paginateScore"
+          },
+          dataType: 'json',
+          success: function(response) {
+            $('#ans_entry').html(response.html);
+            let pagination = '';
+            // Previous Button
+            pagination += `<li class="page-item ${response.currentPage == 1 ? 'disabled' : ''}">
+                          <a class="page-link" href="#" data-page="${response.currentPage - 1}">&laquo;</a>
+                        </li>`;
+            // Pages
+            for (let i = 1; i <= response.totalPages; i++) {
+              pagination += `<li class="page-item ${response.currentPage == i ? 'active' : ''}">
+                          <a class="page-link" href="#" data-page="${i}">${i}</a>
+                          </li>`;
+            }
+            // Next Button
+            pagination += `<li class="page-item ${response.currentPage == response.totalPages ? 'disabled' : ''}">
+                          <a class="page-link" href="#" data-page="${response.currentPage + 1}">&raquo;</a>
+                        </li>`;
+            $('#pagination2').html(pagination);
+          }
+        });
+      }
+      loadData2();
+      $('#pagination2').on('click', '.page-link', function(e) {
+        e.preventDefault();
+        const page = $(this).data('page');
+        const search = $('#search2').val();
+        if (page) {
+          loadData2(page, search);
+        }
+      });
+      let typingTimer2;
+      $('#search2').on('keyup', function() {
+        clearTimeout(typingTimer2);
+        typingTimer2 = setTimeout(function() {
+          loadData2(1, $('#search2').val());
+        }, 500);
+      });
+      setInterval(() => {
+        var activePge = parseInt($('#pagination2 li.active .page-link').text());
+        if (isNaN(activePge)) {
+          activePge = 1;
+        }
+        var serch = $('#search2').val()
+        loadData2(activePge, serch);
+      }, 3000);
+
+    //<!-----------------------------Gen Code 
 
     // <!-------------------- EDITION/ISLAMIC YEAR ------------------>
       $('#submit_compilation_total').click(function(e){

@@ -3,6 +3,71 @@
   include('../../config/session.php');
   $result = array();
 
+  //<!====================== Gen Code For Regis =====================>
+    if(isset($_POST['type']) && $_POST['type'] == 'generateInvCode'){
+      $numbGen = intval($_POST['numbGen']);
+      $success = 0;
+      for ($i=0; $i < $numbGen; $i++) { 
+        $temp_code = mt_rand(100000000,999999999);
+        $insert = $conq->query("INSERT INTO codes SET temp_code = '$temp_code'");
+        $success++;
+      }
+      $result['msg'] = $success.' codes generated successfully';
+      echo json_encode($result);
+    }
+
+    if(isset($_POST['type']) && $_POST['type'] == 'paginateScore'){
+      $html = '';
+      $page = $_POST['page']; //page if clicked
+      $limit = $_POST['limit']; //records per page
+      $search = $_POST['search']; //if search was included
+      $offset = ($page - 1) * $limit;
+
+      $resultSales = $conq->query("SELECT COUNT(*) AS total FROM codes ")->fetch_assoc();
+      $totalRecords = $resultSales['total'];
+      $totalPages = ceil($totalRecords / $limit);
+
+      $answers = $conq->query("SELECT * FROM codes")->fetch_all(MYSQLI_ASSOC);
+      if(count($answers)>0){
+          foreach($answers as $ans){
+        $html .= '
+        <tr class="tr_qst" data-id="'.$ans["temp_code"].'">
+          <th scope="row" nowrap="nowrap">'.$ans["temp_code"].'</th>
+          <td nowrap="nowrap">
+            <div class="text-center">
+              <a href="#" class="btn btn-link p-0 deleteQst" data-qid="'.$ans['temp_code'].'">
+                <span class="text-500 text-danger bi bi-trash"></span>
+              </a>
+            </div>
+          </td>
+        </tr>';
+      }
+      } else {
+        $html = '<tr>
+          <td colspan="2" class="no-data">No records found.</td>
+        </tr>';
+      }
+      $result['html'] = $html;
+      $result['totalPages'] = $totalPages;
+      $result['currentPage'] = $page;
+      echo json_encode($result);
+    }
+
+    if(isset($_POST['type']) && $_POST['type'] == 'deleteInvCode'){
+      $invID = $_POST['invID'];
+      $sql = $conq->query("DELETE FROM codes WHERE temp_code = '$invID'");
+      $result['msg'] = 'Code deleted successfully';
+
+      echo json_encode($result);
+    }
+
+    if(isset($_POST['type']) && $_POST['type'] == 'deleteAllCode'){
+      $sql = $conq->query("DELETE FROM codes ");
+      $result['msg'] = 'All Codes are deleted successfully';
+
+      echo json_encode($result);
+    }
+  //<!====================== Gen Code For Regis =====================>
 
   //<!======================  Edition/Islamic Year ==========================>
     if(isset($_POST['type']) && $_POST['type'] == 'fix_edition'){
